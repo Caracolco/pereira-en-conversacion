@@ -9,7 +9,7 @@ export type Obj = 'S' | 'F' | 'H' | 'A' | 'G' | 'C' | 'E' | 'I' | 'X';
 export type TemaId = 'rec' | 'eco' | 'ges' | 'mov' | 'sal' | 'srv' | 'seg' | 'ele';
 export type Plataforma = 'Facebook' | 'X' | 'TikTok' | 'Instagram' | 'Sitios web' | 'Audio y video';
 export type Formato = 'Comentario' | 'Publicación' | 'Video' | 'Artículo';
-export type Origen = 'manual-steven' | 'manual-propia' | 'manual-figura' | 'manual-contexto' | 'regla' | 'regla-reincluido';
+export type Origen = 'manual-steven' | 'manual-propia' | 'manual-figura' | 'manual-contexto' | 'regla' | 'regla-reincluido' | 'regla-propia';
 export type Flag = 'veeduria' | 'protesta';
 export type SentimientoB24 = 'positivo' | 'negativo' | 'neutral' | 'vacio';
 
@@ -30,6 +30,8 @@ export interface Registro {
   /** Solo cuentas institucionales, medios o la propia cuenta de Steven. */
   a: string | null;
   own: boolean;
+  /** Publicación de la cuenta de otra figura del estudio (p. ej., el diputado Valencia). */
+  pr?: FiguraId;
   /** Figuras nombradas en el propio texto. */
   dm: FiguraId[];
   /** Figuras del hilo en que se publica el registro (no cuentan como mención). */
@@ -43,10 +45,9 @@ export interface Registro {
   origen: Origen;
   /** Tema especial: queja de una veeduría o rumor de pagos a manifestantes (alegaciones, no hechos probados). */
   fl?: Flag;
-  u: string;
 }
 
-export type EstadoAuditoria = 'incluido' | 'excluido' | 'revisar' | 'duplicado';
+export type EstadoAuditoria = 'incluido' | 'excluido' | 'revisar' | 'duplicado' | 'nuevo';
 
 export interface FilaAuditoria {
   fila: number;
@@ -56,9 +57,8 @@ export interface FilaAuditoria {
   tipo: string;
   inicial: EstadoAuditoria;
   final: EstadoAuditoria;
-  cambio: 'ninguno' | 'reincluido' | 'excluido_en_revision';
+  cambio: 'ninguno' | 'reincluido' | 'excluido_en_revision' | 'nueva';
   motivo: string;
-  url: string;
 }
 
 export interface Evidencia {
@@ -73,5 +73,5 @@ export interface Evidencia {
   url: string;
   sg: Sg;
   etiqueta: string;
-  nota?: string;
+  tono?: 'favorable' | 'critico' | 'neutral' | 'mixto';
 }

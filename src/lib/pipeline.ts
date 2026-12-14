@@ -1,6 +1,6 @@
 import type { Flag, EstadoAuditoria, FilaAuditoria, Formato, FiguraId, Obj, Origen, Plataforma, Registro, Sg, SentimientoB24, Ss, TemaId } from './types';
-import { autorPublico, esCuentaPropiaSteven, esHiloDeSteven, detectarMenciones, FIGURAS_ORDEN } from './attribution';
-import { EXCEL_TEMA, TEMA_REGLAS } from './config';
+import { autorPublico, esCuentaPropiaSteven, esHiloDeSteven, detectarMenciones, figuraPropia, FIGURAS_ORDEN } from './attribution';
+import { EXCEL_TEMA, FIGURA_NOMBRE, TEMA_REGLAS } from './config';
 import { limpiar } from './text';
 
 export interface FilaFuente {
@@ -27,8 +27,8 @@ export interface FilaFuente {
 }
 
 export interface Revision {
+  id: string;
   fila: number;
-  id8: string;
   sg: Sg;
   obj: Obj;
   ss?: Ss;
@@ -39,10 +39,13 @@ export interface Revision {
 }
 
 export interface Pertinencia {
+  id: string;
   fila: number;
-  id8: string;
+  /** Estado en la primera auditoría; «nuevo» para los IDs que solo están en la exportación completa. */
+  primera: string;
   decision: 'incluir' | 'excluir';
   motivo: string;
+  via: string;
 }
 
 const NOMBRE_A_ID: Record<string, FiguraId> = {
@@ -119,16 +122,16 @@ export function inferirTemas(texto: string, temaExcel = ''): TemaId[] {
   return [...out];
 }
 
-export function leerRevision(tsv: string): Map<number, Revision> {
+export function leerRevision(tsv: string): Map<string, Revision> {
   const [head, ...rows] = tsv.split(/\r?\n/).filter(Boolean).map((l) => l.split('\t'));
-  const out = new Map<number, Revision>();
+  const out = new Map<string, Revision>();
   for (const r of rows) {
     const o = Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']));
     const sf = o.sf
       ? (Object.fromEntries(o.sf.split(';').map((p) => p.split(':'))) as Partial<Record<FiguraId, Ss>>)
       : undefined;
-    out.set(Number(o.fila), {
-      fila: Number(o.fila), id8: o.id8, sg: o.sg as Sg, obj: o.obj as Obj,
+    out.set(o.id, {
+      id: o.id, fila: Number(o.fila), sg: o.sg as Sg, obj: o.obj as Obj,
       ss: (o.ss || undefined) as Ss | undefined, sf, origen: o.origen as Origen, nota: o.nota,
       ...(o.flag ? { flag: o.flag as Flag } : {}),
     });
@@ -136,12 +139,14 @@ export function leerRevision(tsv: string): Map<number, Revision> {
   return out;
 }
 
-export function leerPertinencia(tsv: string): Map<number, Pertinencia> {
+/** Decisión de pertinencia por ID. Las filas repetidas de un ID (duplicados) no tienen decisión propia. */
+export function leerPertinencia(tsv: string): Map<string, Pertinencia> {
   const [head, ...rows] = tsv.split(/\r?\n/).filter(Boolean).map((l) => l.split('\t'));
-  const out = new Map<number, Pertinencia>();
+  const out = new Map<string, Pertinencia>();
   for (const r of rows) {
     const o = Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']));
-    out.set(Number(o.fila), { fila: Number(o.fila), id8: o.id8, decision: o.decision as 'incluir' | 'excluir', motivo: o.motivo });
+    if (o.via === 'duplicado') continue;
+    out.set(o.id, { id: o.id, fila: Number(o.fila), primera: o.primera_auditoria, decision: o.decision as 'incluir' | 'excluir', motivo: o.motivo, via: o.via });
   }
   return out;
 }
@@ -151,53 +156,67 @@ export function estadoInicial(x: FilaFuente): EstadoAuditoria {
   if (e.startsWith('inclu')) return 'incluido';
   if (e.startsWith('excl')) return 'excluido';
   if (e.startsWith('dupl')) return 'duplicado';
-  return 'revisar';
+  if (e.startsWith('revis')) return 'revisar';
+  return 'nuevo';
 }
 
-export function estadoFinal(x: FilaFuente, per: Map<number, Pertinencia>): EstadoAuditoria {
-  const ini = estadoInicial(x);
-  const d = per.get(Number(x.fila_csv));
-  if (!d) return ini;
+export function estadoFinal(x: FilaFuente, per: Map<string, Pertinencia>): EstadoAuditoria {
+  const d = per.get(x.id);
+  if (!d) return estadoInicial(x);
   return d.decision === 'incluir' ? 'incluido' : 'excluido';
 }
 
-export function construirAuditoria(src: FilaFuente[], per: Map<number, Pertinencia>): FilaAuditoria[] {
+/** Filas repetidas de un mismo ID: se conserva la primera. */
+export function filasRepetidas(src: FilaFuente[]): Set<number> {
+  const visto = new Set<string>();
+  const rep = new Set<number>();
+  for (const x of [...src].sort((a, b) => Number(a.fila_csv) - Number(b.fila_csv))) {
+    if (visto.has(x.id)) rep.add(Number(x.fila_csv));
+    else visto.add(x.id);
+  }
+  return rep;
+}
+
+export function construirAuditoria(src: FilaFuente[], per: Map<string, Pertinencia>): FilaAuditoria[] {
+  const rep = filasRepetidas(src);
   return src.map((x) => {
-    const inicial = estadoInicial(x);
-    const final = estadoFinal(x, per);
-    const d = per.get(Number(x.fila_csv));
-    const cambio = final === inicial ? 'ninguno' : final === 'incluido' ? 'reincluido' : 'excluido_en_revision';
+    const fila = Number(x.fila_csv);
+    const d = per.get(x.id);
+    const repetida = rep.has(fila);
+    const inicial: EstadoAuditoria = repetida ? 'duplicado' : estadoInicial(x);
+    const final: EstadoAuditoria = repetida ? 'duplicado' : estadoFinal(x, per);
+    const cambio = repetida || inicial === final ? (inicial === 'nuevo' ? 'nueva' : 'ninguno') : inicial === 'nuevo' ? 'nueva' : final === 'incluido' ? 'reincluido' : 'excluido_en_revision';
     return {
-      fila: Number(x.fila_csv),
+      fila,
       id: x.id,
       fecha: x.fecha.slice(0, 10),
       plataforma: normalizarPlataforma(x.plataforma),
       tipo: normalizarFormato(x.tipo),
       inicial,
       final,
-      cambio,
-      motivo: limpiar(d?.motivo ?? x.motivo),
-      // Solo se conserva el enlace de los registros pertinentes: es la evidencia pública que permite consultar la fuente.
-      url: final === 'incluido' ? x.url_fuente : '',
+      cambio: inicial === 'nuevo' && !repetida ? 'nueva' : cambio,
+      motivo: limpiar(repetida ? 'ID repetido: se cuenta una sola vez' : d?.motivo ?? x.motivo),
     } as FilaAuditoria;
   });
 }
 
-export function construirRegistros(src: FilaFuente[], per: Map<number, Pertinencia>, rev: Map<number, Revision>): Registro[] {
+export function construirRegistros(src: FilaFuente[], per: Map<string, Pertinencia>, rev: Map<string, Revision>): Registro[] {
   const out: Registro[] = [];
+  const rep = filasRepetidas(src);
   for (const x of src) {
     const fila = Number(x.fila_csv);
-    if (estadoFinal(x, per) !== 'incluido') continue;
-    const r = rev.get(fila);
+    if (rep.has(fila) || estadoFinal(x, per) !== 'incluido') continue;
+    const r = rev.get(x.id);
     if (!r) throw new Error(`Falta la revisión de la fila ${fila}`);
-    if (r.id8 !== x.id.slice(0, 8)) throw new Error(`El ID de la fila ${fila} no coincide con la revisión`);
-    const hilo = figurasDeCampo(x.figuras_en_contexto);
+    const hilo0 = figurasDeCampo(x.figuras_en_contexto);
     const propia = esCuentaPropiaSteven(x.autor, x.plataforma) || x.publicacion_propia_steven.trim() === 'Sí';
+    const pr = propia ? undefined : figuraPropia(x.autor);
     const textoCompleto = `${x.titulo_original} ${x.texto_original}`;
     // Un hilo es «de Steven» cuando lo publica su cuenta o cuelga de su entrevista/video.
-    const hiloDe: FiguraId[] = hilo.includes('steven') || esHiloDeSteven(x.url_fuente, x.contexto_hilo_original) ? ['steven'] : [];
+    const esHilo = hilo0.includes('steven') || esHiloDeSteven(x.url_fuente, x.contexto_hilo_original);
+    const hiloDe: FiguraId[] = esHilo ? ['steven'] : [];
     const dm = detectarMenciones(textoCompleto, { hiloDe, autor: propia ? '' : x.autor, url: x.url_fuente })
-      .filter((m) => !(propia && m.figura === 'steven'))
+      .filter((m) => !(propia && m.figura === 'steven') && m.figura !== pr)
       .map((m) => m.figura);
     out.push({
       f: fila,
@@ -205,10 +224,11 @@ export function construirRegistros(src: FilaFuente[], per: Map<number, Pertinenc
       d: x.fecha.slice(0, 10),
       p: normalizarPlataforma(x.plataforma),
       t: normalizarFormato(x.tipo),
-      a: autorPublico(x.autor, propia),
+      a: pr ? FIGURA_NOMBRE[pr] : autorPublico(x.autor, propia),
       own: propia,
+      ...(pr ? { pr } : {}),
       dm: FIGURAS_ORDEN.filter((f) => dm.includes(f)),
-      hilo,
+      hilo: FIGURAS_ORDEN.filter((f) => hilo0.includes(f) || hiloDe.includes(f)),
       sg: r.sg,
       obj: r.obj,
       ...(r.ss ? { ss: r.ss } : {}),
@@ -217,7 +237,6 @@ export function construirRegistros(src: FilaFuente[], per: Map<number, Pertinenc
       b24: normalizarSentimientoB24(x.sentimiento_brand24),
       origen: r.origen,
       ...(r.flag ? { fl: r.flag } : {}),
-      u: x.url_fuente,
     });
   }
   return out;

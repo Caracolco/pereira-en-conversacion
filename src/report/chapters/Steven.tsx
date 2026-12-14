@@ -1,90 +1,46 @@
+import { motion } from 'motion/react';
 import { fmt } from '../../lib/format';
-import { SG_COLOR, SS_COLOR, SS_LABEL } from '../../lib/config';
-import { RESUMEN, type Story } from '../story';
-import { HBars, StackBar } from '../parts';
-import { Reveal, Slide, Stat, Takeaway, SS_ORDER } from '../ui';
+import type { Story } from '../story';
+import { pct } from '../story';
+import { EASE, Reveal, Slide, Stat, Takeaway } from '../ui';
 
-export function StevenPresencia({ s }: { s: Story }) {
+export default function Steven({ s }: { s: Story }) {
   const st = s.steven;
-  const colors = ['#C8102E', '#9DB3D1', '#13315C', '#2F5B94', '#B8C2D0'];
+  const max = Math.max(...st.opiniones.map((o) => o.n));
   return (
-    <Slide
-      headline={
-        <>
-          Steven Cárdenas aparece en {fmt(st.total)} registros: {fmt(st.own)} son suyos y {fmt(st.third)} lo nombran terceros
-        </>
-      }
-      lead="Se atribuye por nombre completo, variantes («Stiven») o cuenta, nunca por palabras clave ni por el hilo en que se publica el comentario."
-    >
-      <div className="grid flex-1 gap-8 md:grid-cols-[0.8fr_1.4fr] md:gap-12">
-        <Reveal className="flex flex-col justify-center gap-7">
-          <Stat value={st.own} label="publicaciones de sus cuentas (X, TikTok, Instagram y Facebook)" size="xl" tone="red" />
-          <Stat value={st.third} label="menciones directas de terceros" size="xl" />
+    <Slide headline="¿Qué opinan quienes mencionan a Steven?" lead={<>De {fmt(st.third)} publicaciones de otras personas que lo nombran, {fmt(st.opiniones[0].n)} lo valoran bien y {fmt(st.opiniones[1].n)} lo critican.</>}>
+      <div className="grid items-center gap-8 md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.5fr)] md:gap-14">
+        <Reveal className="flex flex-col gap-6">
+          <Stat value={st.third} size="xl" tone="red" label="publicaciones de otras personas que mencionan a Steven" />
+          <p className="max-w-[30ch] text-[15px] leading-snug text-ink-muted">
+            Además, <b className="font-semibold text-navy-900">{fmt(st.own)}</b> publicaciones son de sus propias cuentas.
+          </p>
         </Reveal>
-        <Reveal className="flex flex-col justify-center">
-          <p className="mb-3 text-[13px] font-semibold text-navy-900">Contextos en que aparece</p>
-          <HBars rows={st.contexts.filter((c) => c.n > 0).map((c, i) => ({ key: c.id, label: c.label, value: c.n, color: colors[i % colors.length] }))} total={st.total} />
+        <Reveal>
+          <ul className="space-y-[clamp(0.75rem,2.4vh,1.35rem)]">
+            {st.opiniones.map((o, i) => (
+              <li key={o.key} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1">
+                <span className="figure-num text-[clamp(2rem,min(1.5rem+1.8vw,6vh),3rem)]" style={{ color: o.key === 'crit' ? '#C8102E' : '#0B1F3A' }}>
+                  {fmt(o.n)}
+                </span>
+                <div className="min-w-0">
+                  <p className="flex items-baseline justify-between gap-3 text-[15px] font-semibold text-navy-900">
+                    {o.label}
+                    <span className="text-[12.5px] font-medium text-ink-faint">{Math.round(pct(o.n, st.third))} %</span>
+                  </p>
+                  <div className="my-1.5 h-[7px] overflow-hidden rounded-full bg-navy-50">
+                    <motion.div className="h-full rounded-full" style={{ background: o.color }} initial={{ width: 0 }} animate={{ width: `${(o.n / max) * 100}%` }} transition={{ duration: 0.8, ease: EASE, delay: 0.3 + i * 0.08 }} />
+                  </div>
+                  <p className="text-[14px] leading-snug text-ink-muted">{o.frase}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
       <div className="mt-6">
-        <Takeaway>
-          {fmt(st.ownObjA)} de sus {fmt(st.own)} publicaciones critican o cuestionan a la administración municipal en la reconstrucción (seguros, demoliciones, finanzas). La revisión sumó {fmt(st.variants)} menciones con variantes del nombre («Stiven», «Steven» a secas, «Doctor Cárdenas») y no cuenta a otros «Steven», como el comentarista «Steven Gallego».
-        </Takeaway>
+        <Takeaway>Aquí solo cuenta lo que se dice de él. Los reclamos por la reconstrucción, la Alcaldía o el Gobierno no se cuentan como críticas a Steven.</Takeaway>
       </div>
     </Slide>
   );
 }
-
-export function StevenSentimiento({ s }: { s: Story }) {
-  const st = s.steven;
-  const order = SS_ORDER;
-  const toParts = (c: Record<string, number>, map: Record<string, string>) =>
-    order.map((k) => ({ key: k, label: SS_LABEL[k], n: (c[map[k]] as number) ?? 0, color: SS_COLOR[k] }));
-  const rev = comparacion();
-  return (
-    <Slide
-      headline={
-        <>
-          Leídas una a una, {fmt(rev.revision.n ?? 0)} de {fmt(sum(rev.revision))} menciones de terceros lo critican; la clasificación automática marcaba {fmt(rev.excel.n ?? 0)}
-        </>
-      }
-      lead={`Sentimiento dirigido específicamente a Steven. Una queja por la reconstrucción, el Gobierno o la Alcaldía no cuenta como crítica a él. Las cifras de la derecha cubren las ${fmt(st.third)} menciones de terceros de la base final: las ${fmt(sum(rev.revision))} de la primera auditoría y ${fmt(st.third - sum(rev.revision))} halladas por variantes del nombre.`}
-    >
-      <div className="grid flex-1 gap-8 md:grid-cols-[1.4fr_1fr] md:gap-12">
-        <Reveal className="flex flex-col justify-center gap-6">
-          <StackBar title={`Revisión manual de las mismas ${fmt(sum(rev.revision))} menciones de la primera auditoría`} parts={toParts(rev.revision, { p: 'p', u: 'u', m: 'm', n: 'n', d: 'd' })} />
-          <StackBar title="Clasificación sugerida por la primera auditoría" parts={toParts(rev.excel, { p: 'p', u: 'u', m: 'm', n: 'n', d: 'd' })} delay={0.4} />
-          <StackBar
-            title="Sentimiento original de Brand24 (general, no dirigido)"
-            parts={[
-              { key: 'p', label: 'Positivo', n: rev.brand24.positivo ?? 0, color: SG_COLOR.P },
-              { key: 'u', label: 'Neutral', n: rev.brand24.neutral ?? 0, color: SG_COLOR.U },
-              { key: 'n', label: 'Negativo', n: rev.brand24.negativo ?? 0, color: SG_COLOR.N },
-              { key: 'd', label: 'Sin dato', n: rev.brand24.vacio ?? 0, color: SG_COLOR.D },
-            ]}
-            delay={0.6}
-          />
-        </Reveal>
-        <Reveal className="flex flex-col justify-center gap-5">
-          <div className="grid grid-cols-2 gap-5">
-            <Stat value={st.ss.n} label="críticas dirigidas a él" tone="red" size="lg" />
-            <Stat value={st.ss.p} label="valoraciones favorables" size="lg" />
-            <Stat value={st.ss.m} label="mixtas" size="md" />
-            <Stat value={st.ss.u} label="informativas o sin valoración" size="md" />
-          </div>
-        </Reveal>
-      </div>
-      <div className="mt-6">
-        <Takeaway>
-          Las críticas suelen reprocharle callar frente al Gobierno nacional o usar la tragedia con fines políticos; los elogios, su trabajo con damnificados. La queja de una veeduría ({fmt(st.veeduria)} registros) se trata como alegación: ningún texto establece una irregularidad.
-        </Takeaway>
-      </div>
-    </Slide>
-  );
-}
-
-function comparacion() {
-  const c = RESUMEN.comparacionSteven;
-  return { revision: c.revision as Record<string, number>, excel: c.excel as Record<string, number>, brand24: c.brand24 as Record<string, number> };
-}
-const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);

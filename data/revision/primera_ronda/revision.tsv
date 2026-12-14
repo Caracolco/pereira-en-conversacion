@@ -1,0 +1,528 @@
+fila	id8	sg	obj	ss	sf	origen	flag	nota
+6	fbgen_20	N	F		toro:n	manual-figura		
+10	twitter_	U	I		toro:u	manual-figura		
+12	twitter_	U	E			regla-reincluido		
+13	twitter_	U	I			manual-contexto		Titular informativo
+15	8f1fff81	U	I	u		manual-steven		
+16	twitter_	U	E			regla-reincluido		
+17	ig_18017	P	F		toro:p	manual-figura		
+18	1948e836	U	I		toro:u	manual-figura		
+20	tikapi_7	U	E			manual-contexto		Comentario sin valoracion
+29	youtube_	P	E			manual-contexto		Elogio a Matador
+31	youtube_	P	E			manual-contexto		Elogio a Matador
+32	youtube_	U	E			regla-reincluido		
+34	twitter_	U	E			regla-reincluido		
+35	25df700f	U	I	u		manual-steven	veeduria	Denuncia ante la Procuraduria atribuida a la Red de Veedurias: alegacion, no hecho probado
+36	twitter_	U	C	u		manual-steven		
+37	twitter_	U	G	u		manual-steven		
+38	twitter_	N	A	u		manual-steven		
+39	twitter_	N	A			manual-propia		
+40	cbdbd431	U	I	u		manual-steven	veeduria	Columna de opinion sobre una sospecha: no es un hecho probado
+42	twitter_	U	I			manual-contexto	veeduria	Titular de Infobae sobre alegacion de veeduria
+43	twitter_	U	I			manual-contexto	veeduria	Replica del titular 42
+44	twitter_	U	I			manual-contexto	veeduria	Replica del titular 42
+45	twitter_	U	I	u		manual-steven	veeduria	Alegacion de veeduria; no hay irregularidad establecida
+46	tikapi_7	U	I	u		manual-steven	veeduria	Alegacion de veeduria; no hay irregularidad establecida
+47	ig_18084	U	I	u		manual-steven	veeduria	Alegacion de veeduria; no hay irregularidad establecida
+48	twitter_	U	I	u		manual-steven	veeduria	Alegacion de veeduria; no hay irregularidad establecida
+49	twitter_	U	I			manual-contexto	veeduria	Replica del titular 42
+50	twitter_	U	I	u		manual-steven	veeduria	El propio texto aclara que no se ha establecido irregularidad
+51	twitter_	U	I	u		manual-steven	veeduria	Alegacion de veeduria; no hay irregularidad establecida
+52	twitter_	U	I			manual-contexto	veeduria	Titular informativo sobre la alegacion de veeduria
+53	b677e7ae	U	I	u		manual-steven	veeduria	Alegacion de veeduria; no hay irregularidad establecida
+54	twitter_	U	I			manual-contexto	veeduria	Replica del titular 42
+56	b687658b	U	I	u		manual-steven	veeduria	Brand24 la marca Positivo; el texto es informativo/de cuestionamiento, no una valoracion favorable
+57	tikapi_7	U	E			manual-contexto		Opinion sobre relevo generacional
+58	tikapi_7	N	X			manual-contexto		Insulto generico
+59	tikapi_7	N	X			manual-contexto		Insulto generico
+60	twitter_	D	F		toro:d	manual-figura		
+61	fbgen_17	P	F		valencia:p	manual-figura		
+64	twitter_	U	I	u		manual-steven	veeduria	Publicacion casi identica a 65,66,67,68,70 (misma cuenta)
+65	twitter_	U	I	u		manual-steven	veeduria	Replica textual de 64
+66	twitter_	U	I	u		manual-steven	veeduria	Replica textual de 64
+67	tikapi_7	U	I	u		manual-steven	veeduria	Replica textual de 64
+68	twitter_	U	I	u		manual-steven	veeduria	Replica textual de 64
+69	tikapi_7	U	I		toro:u	manual-figura		
+70	twitter_	U	I	u		manual-steven	veeduria	Replica textual de 64
+76	fbgen_17	P	F		valencia:p	manual-figura		
+77	fbgen_17	U	H			regla		
+79	66467243	U	I		valencia:u	manual-figura		
+80	f9bd1bf2	U	I		valencia:u	manual-figura		
+82	twitter_	P	S	p		manual-steven		
+83	ee79a0c4	U	I		valencia:u	manual-figura		
+85	fbgen_20	N	G			manual-contexto		Critica de pagos pendientes a damnificados (otras regiones)
+86	twitter_	U	C	u		manual-steven		
+87	twitter_	M	C			manual-propia		
+88	fbgen_17	U	H			regla		
+93	fbgen_17	U	H			regla		
+94	fbgen_17	N	H			regla		
+95	fbgen_17	U	H			regla		
+96	fbgen_17	U	H			regla		
+97	fbgen_17	P	E			manual-contexto		Apoyo a una candidatura de la U
+98	fbgen_17	P	F		valencia:p	manual-figura		
+100	fbgen_17	U	H			regla		
+101	fbgen_17	N	H			regla		
+103	fbgen_17	U	I			manual-contexto		Dato biografico
+104	66467243	U	I		valencia:u	manual-figura		
+105	tikapi_7	U	I			manual-propia		
+107	twitter_	P	C			manual-propia		
+108	twitter_	N	A	u		manual-steven		
+112	twitter_	N	A			manual-propia		
+113	38140302	N	A			manual-propia		
+122	twitter_	U	A			manual-propia		
+125	twitter_	N	S	n		manual-steven		
+126	twitter_	M	A			manual-propia		
+131	twitter_	N	A	u		manual-steven		
+132	youtube_	N	E			manual-contexto		Descalificacion de un candidato no nombrado
+133	youtube_	N	E			manual-contexto		Descalificacion
+134	twitter_	N	S	n		manual-steven		Critica a la forma de actuar de Steven (selectiva)
+136	youtube_	U	E			manual-contexto		Comentario partidista
+137	youtube_	U	X			manual-contexto		Alude a Cali/Bogota
+138	twitter_	U	E			regla-reincluido		
+139	twitter_	M	S	m		manual-steven		Reconoce fortaleza pero critica su discurso
+142	twitter_	U	G	u		manual-steven		
+144	twitter_	U	C	u		manual-steven		
+146	twitter_	N	S	n		manual-steven		Insulto / descalificacion
+147	twitter_	N	E			manual-contexto		Satira entre Matador y otro actor
+148	twitter_	N	S	n		manual-steven		
+149	twitter_	U	C	u		manual-steven		
+150	twitter_	N	S	n		manual-steven		Lo acusa de hacer campana y de criticar solo al Alcalde
+151	twitter_	N	S	n		manual-steven		Cuestiona silencio frente al Gobierno nacional
+152	twitter_	U	I			manual-propia		
+153	ig_18206	N	A			manual-propia		
+154	twitter_	N	A			manual-propia		
+163	fbgen_16	N	E			manual-contexto		Descalificacion
+166	twitter_	N	S	n		manual-steven		
+634	fbgen_19	N	E			manual-contexto		Descalificacion
+638	twitter_	N	S	n		manual-steven		
+641	fbgen_19	N	E			manual-contexto		Descalificacion
+645	fbgen_19	N	G			manual-contexto		Exige retirar a un funcionario
+648	twitter_	N	S	n		manual-steven		
+649	twitter_	N	E			regla-reincluido		
+650	twitter_	N	S	n		manual-steven		
+651	fbgen_17	N	G			manual-contexto		Reclamo por subsidios de reconstruccion
+652	twitter_	U	E			regla-reincluido		
+656	fbgen_17	N	G			manual-contexto		Critica a la clase politica por usar la tragedia
+657	twitter_	N	S	n		manual-steven		
+658	twitter_	N	G	u		manual-steven		
+659	twitter_	M	A			manual-propia		
+660	twitter_	N	S	n		manual-steven		Critica la selectividad de sus criticas
+661	fbgen_19	N	A			manual-contexto		Critica al Alcalde
+663	twitter_	N	C	u		manual-steven		
+665	twitter_	U	A	u		manual-steven		
+666	twitter_	N	C	u		manual-steven		
+667	twitter_	N	S	n		manual-steven		"Plural ""Oportunistas""; se atribuye a Steven por el hilo (confianza media)"
+668	twitter_	U	C			manual-propia		
+669	twitter_	N	G	u		manual-steven		
+670	twitter_	U	C	u		manual-steven		
+671	twitter_	N	G	u		manual-steven		Debate sobre responsabilidad nacional vs local; no valora a Steven directamente
+672	twitter_	M	S	m		manual-steven		Aprecia las denuncias pero sospecha aspiracion politica
+673	twitter_	U	C	u		manual-steven		
+674	twitter_	N	A	u		manual-steven		
+675	twitter_	N	A			manual-propia		
+676	twitter_	M	S	m		manual-steven		Cuestiona su idoneidad sin descalificarlo
+677	twitter_	P	S	p		manual-steven		
+680	twitter_	N	S	n		manual-steven		
+681	twitter_	N	A	u		manual-steven		
+682	twitter_	U	A	u		manual-steven		Desacuerdo de politica publica (predial); no es juicio personal
+685	twitter_	N	A			manual-propia		
+688	ig_17963	N	A			manual-propia		
+691	fbgen_19	N	G			manual-contexto		Critica a dirigentes frente al Gobierno nacional
+708	fbgen_12	P	E			manual-contexto		Apoyo a un candidato
+752	fbgen_12	N	E			manual-contexto		Rechazo a los nombres que suenan
+753	ig_18159	U	I			manual-contexto		Nota sobre candidatura a la Gobernacion
+759	tikapi_7	U	X			regla-reincluido		
+783	tikapi_7	U	X			regla-reincluido		
+798	fbgen_12	P	E			manual-contexto		Preferencia por un candidato a la Gobernacion
+799	tikapi_7	U	X			regla-reincluido		
+800	tikapi_7	U	I			manual-propia		
+801	tikapi_7	U	C			manual-propia		
+804	fbgen_12	P	E			manual-contexto		Elogio a un exgobernador
+807	fbgen_12	N	E			manual-contexto		Descalificacion
+808	tikapi_7	U	X			regla-reincluido		
+809	tikapi_7	U	X			regla-reincluido		
+810	fbgen_12	P	E			manual-contexto		Apoyo a un candidato
+815	fbgen_12	U	E			manual-contexto		Comentario breve
+819	fbgen_12	P	E			manual-contexto		Elogio a un exgobernador
+824	fbgen_12	N	E			manual-contexto		Critica a aspirantes que aparecen tras el terremoto
+826	fbgen_12	P	E			manual-contexto		Apoyo a un candidato a la Gobernacion
+837	fbgen_12	P	E			manual-contexto		Apoyo a un candidato a la Gobernacion
+844	fbgen_12	P	E			manual-contexto		Apoyo a aspirante al Concejo
+845	fbgen_12	P	E			manual-contexto		Elogio a un concejal
+851	40853183	U	I			manual-contexto		Presentacion de un programa de opinion
+936	tikapi_7	U	X			regla-reincluido		
+941	tikapi_7	U	X			regla-reincluido		
+944	tikapi_7	U	X			regla-reincluido		
+950	tikapi_7	U	I			manual-propia		
+1031	twitter_	N	A			manual-propia		
+1033	twitter_	M	A	m		manual-steven		Valida la critica a la Alcaldia pero pide equilibrio
+1035	twitter_	N	S	n		manual-steven		
+1036	twitter_	N	A			manual-propia		
+1037	twitter_	U	E			regla-reincluido		
+1038	twitter_	N	E			manual-contexto		Acusacion contra Matador / Pacto Historico
+1042	fbgen_16	P	H			manual-contexto		Felicitacion
+1043	fbgen_16	U	H			regla		
+1044	fbgen_16	U	H			regla		
+1045	fbgen_16	U	H			regla		
+1046	fbgen_16	U	H			manual-contexto		Emoji
+1048	fbgen_16	N	E			manual-contexto		Cuestiona la actuacion de una persona frente al terremoto
+1051	tikapi_7	U	E			manual-contexto		Especulacion sobre aspiracion
+1052	twitter_	P	E			manual-contexto		Invita a Matador a lanzarse
+1055	fbgen_16	N	H			regla		
+1056	twitter_	U	E			manual-contexto		Registro de un evento politico
+1057	fbgen_15	P	E			manual-contexto		Apoyo a Matador
+1059	fbgen_16	N	E			manual-contexto		Descalificacion de candidatos
+1060	fbgen_16	N	H			manual-contexto		Respuesta a otro usuario (no es Steven Cardenas)
+1061	fbgen_16	U	H			regla		
+1062	fbgen_16	N	H			manual-contexto		Cuestiona experiencia
+1063	fbgen_16	N	H			manual-contexto		Cuestiona experiencia
+1064	fbgen_16	U	H			regla		
+1065	fbgen_16	U	H			regla		
+1066	fbgen_16	U	H			regla		
+1068	fbgen_16	U	H			regla		
+1071	fbgen_16	U	H			regla		
+1072	fbgen_16	P	E			manual-contexto		Apoyo a un proceso
+1073	fbgen_16	U	H			regla		
+1074	fbgen_16	U	H			regla		
+1075	fbgen_16	N	H			manual-contexto		Dice no conocer al aspirante ni su trabajo comunitario
+1076	fbgen_16	U	H			regla		
+1077	fbgen_16	P	F		valencia:p	manual-figura		
+1078	fbgen_16	N	H			regla		
+1079	fbgen_16	M	H			manual-contexto		Aprecio personal pero cuestiona el merito
+1080	fbgen_16	U	H			regla		
+1081	fbgen_16	U	H			regla		
+1082	fbgen_16	N	H			regla		
+1083	fbgen_16	N	H			regla		
+1084	fbgen_16	U	F		toro:u	manual-figura		
+1085	fbgen_16	P	E			manual-contexto		Preferencia por Joan Manuel Rios
+1086	fbgen_16	U	H			regla		
+1087	fbgen_16	U	H			regla		
+1088	fbgen_16	U	H			regla		
+1090	fbgen_16	P	F		toro:p	manual-figura		
+1091	fbgen_16	U	H			regla		
+1092	fbgen_16	N	H			regla		
+1093	fbgen_16	U	H			regla		
+1094	fbgen_16	U	H			regla		
+1095	fbgen_16	N	G			manual-contexto		Critica a las maquinarias politicas
+1096	fbgen_16	U	C			manual-contexto		Debate sobre turismo
+1098	fbgen_16	U	H			regla		
+1099	fbgen_16	U	H			regla		
+1100	fbgen_16	U	H			regla		
+1101	fbgen_16	P	S	p		manual-steven		Preferencia compartida entre Toro y Steven; no equivale a intencion de voto
+1102	fbgen_16	P	H			regla		
+1103	fbgen_16	P	H			regla		
+1104	fbgen_16	U	H			regla		
+1105	fbgen_16	U	H			regla		
+1106	fbgen_16	U	H			regla		
+1107	fbgen_16	U	H			regla		
+1109	fbgen_16	U	H			regla		
+1110	fbgen_16	U	H			regla		
+1111	fbgen_16	U	H			regla		
+1112	fbgen_16	N	H			regla		
+1113	fbgen_16	P	F		toro:p	manual-figura		
+1114	fbgen_16	U	H			regla		
+1115	fbgen_16	U	H			regla		
+1116	fbgen_16	U	H			regla		
+1117	fbgen_16	N	X			manual-contexto		Critica a alguien que bloquea en redes (sin nombre)
+1118	fbgen_16	N	H			regla		
+1119	fbgen_16	U	H			regla		
+1120	fbgen_16	N	H			regla		
+1121	fbgen_16	N	E			manual-contexto		Insinuacion sobre contratistas
+1122	fbgen_16	U	H			regla		
+1123	fbgen_16	U	H			regla		
+1124	fbgen_16	N	E			manual-contexto		Insinuacion de campana con ayudas
+1125	fbgen_16	U	H			regla		
+1126	fbgen_16	U	H			regla		
+1127	fbgen_16	N	H			regla		
+1128	fbgen_16	N	H			regla		
+1129	fbgen_16	N	H			regla		
+1130	fbgen_16	U	H			regla		
+1131	fbgen_16	U	H			regla		
+1133	fbgen_16	U	H			regla		
+1134	fbgen_16	U	H			regla		
+1135	fbgen_16	P	H			manual-contexto		Defiende al aspirante
+1136	fbgen_16	N	H			regla		
+1137	fbgen_16	U	H			regla		
+1138	fbgen_16	N	H			regla		
+1139	fbgen_16	U	H			regla		
+1140	fbgen_16	U	H			regla		
+1141	fbgen_16	N	H			regla		
+1142	fbgen_16	U	H			regla		
+1143	fbgen_16	P	E			manual-contexto		Apoyo a Joan Manuel Rios
+1144	fbgen_16	U	H			regla		
+1145	fbgen_16	P	E			manual-contexto		Apoyo a Joan Manuel Rios
+1146	fbgen_16	U	H			regla		
+1147	fbgen_16	M	H			manual-contexto		Reconoce gestion pero duda de su preparacion
+1148	fbgen_16	U	H			regla		
+1149	fbgen_16	U	H			regla		
+1150	fbgen_16	U	H			regla		
+1151	fbgen_16	U	H			regla		
+1152	fbgen_16	U	H			regla		
+1153	fbgen_16	P	H			regla		
+1154	fbgen_16	U	H			regla		
+1155	fbgen_16	N	H			regla		
+1156	fbgen_16	U	H			regla		
+1157	fbgen_16	U	H			regla		
+1158	fbgen_16	U	H			regla		
+1159	fbgen_16	U	H			regla		
+1160	fbgen_16	U	H			regla		
+1161	fbgen_16	U	H			regla		
+1162	fbgen_16	P	H			regla		
+1163	fbgen_16	U	H			regla		
+1164	fbgen_16	U	H			regla		
+1165	fbgen_16	N	H			regla		
+1166	fbgen_16	U	H			regla		
+1167	fbgen_16	N	H			manual-contexto		Responde que ser joven no implica ser bueno
+1168	fbgen_16	U	H			regla		
+1169	fbgen_16	P	E			manual-contexto		Apoyo a Joan Manuel Rios
+1170	fbgen_16	U	H			regla		
+1171	fbgen_16	P	H			manual-contexto		Aplausos
+1178	fbgen_16	U	H			regla		
+1179	fbgen_16	U	H			regla		
+1180	fbgen_16	N	H			regla		
+1181	fbgen_16	P	H			manual-contexto		Elogia su gestion como secretario
+1182	fbgen_16	P	H			regla		
+1183	fbgen_16	N	H			regla		
+1184	fbgen_16	N	H			regla		
+1185	fbgen_16	N	H			manual-contexto		Insinuacion sobre contratos
+1186	fbgen_16	N	G			manual-contexto		Columna de opinion critica al Alcalde y a la senadora
+1187	fbgen_16	N	H			regla		
+1188	fbgen_16	N	H			regla		
+1189	fbgen_16	P	H			regla		
+1190	fbgen_16	U	H			regla		
+1191	fbgen_16	P	S	p		manual-steven		"Variante ""STIVEN CARDENAS"""
+1192	fbgen_16	U	H			regla		
+1193	fbgen_16	U	H			regla		
+1194	fbgen_16	U	H			regla		
+1195	fbgen_16	U	H			regla		
+1196	fbgen_16	U	H			regla		
+1197	fbgen_16	U	H			regla		
+1198	fbgen_16	U	H			regla		
+1199	fbgen_16	U	H			regla		
+1200	fbgen_16	P	H			regla		
+1201	fbgen_16	P	F		toro:p	manual-figura		
+1202	fbgen_16	U	H			regla		
+1203	fbgen_16	U	H			regla		
+1204	fbgen_16	N	H			regla		
+1205	fbgen_16	U	H			regla		
+1206	fbgen_16	U	H			regla		
+1207	fbgen_16	U	H			regla		
+1208	fbgen_16	N	H			regla		
+1209	fbgen_16	P	H			regla		
+1210	fbgen_16	P	F		toro:p	manual-figura		
+1211	fbgen_16	N	H			regla		
+1212	fbgen_16	U	H			regla		
+1213	fbgen_16	U	H			regla		
+1214	fbgen_16	P	H			regla		
+1215	fbgen_16	U	H			regla		
+1216	fbgen_16	U	F		valencia:u	manual-figura		
+1217	fbgen_16	U	H			regla		
+1218	fbgen_16	U	H			regla		
+1219	fbgen_16	U	H			regla		
+1220	fbgen_16	N	C			manual-contexto		Cuestiona el destino de recursos de damnificados
+1221	fbgen_16	P	H			regla		
+1222	fbgen_16	N	H			regla		
+1223	fbgen_16	U	E			manual-contexto		Menciona a Diana Grisales (no es Paola Andrea Grisales)
+1224	fbgen_16	N	H			regla		
+1225	fbgen_16	U	H			regla		
+1226	fbgen_16	U	H			regla		
+1227	fbgen_16	P	H			regla		
+1228	fbgen_16	N	S	n		manual-steven		"Variante ""Stiven Cardenas"": insinuacion sobre financiacion de campana; sin evidencia en el texto"
+1229	fbgen_16	U	H			regla		
+1230	fbgen_16	N	H			regla		
+1231	fbgen_16	U	H			regla		
+1232	fbgen_16	U	H			regla		
+1233	fbgen_16	P	H			regla		
+1234	fbgen_16	N	H			regla		
+1235	fbgen_16	U	H			regla		
+1236	fbgen_16	U	H			regla		
+1237	fbgen_16	U	H			regla		
+1238	fbgen_16	N	H			regla		
+1239	fbgen_16	N	H			regla		
+1240	fbgen_16	N	H			regla		
+1241	fbgen_16	U	H			regla		
+1242	fbgen_16	N	H			regla		
+1243	fbgen_16	U	H			regla		
+1244	fbgen_16	N	C			manual-contexto		Cuestiona el destino de recursos de damnificados
+1245	fbgen_16	P	S	p		manual-steven		
+1246	fbgen_16	U	H			regla		
+1247	fbgen_16	U	H			regla		
+1248	fbgen_16	P	E			manual-contexto		Elogio a Diana Cristina Grisales (no es Paola Andrea Grisales)
+1249	fbgen_16	N	H			regla		
+1251	fbgen_16	U	H			regla		
+1252	fbgen_16	P	H			regla		
+1253	fbgen_16	P	H			regla		
+1254	fbgen_16	N	F		valencia:n	manual-figura		
+1255	fbgen_16	M	H			manual-contexto		Compara dos perfiles; menciona al apellido Cardenas sin nombre completo
+1256	fbgen_16	P	H			regla		
+1257	fbgen_16	U	H			regla		
+1258	fbgen_16	U	H			regla		
+1259	fbgen_16	U	H			regla		
+1260	fbgen_16	N	H			regla		
+1261	fbgen_16	U	H			regla		
+1262	fbgen_16	U	H			regla		
+1263	fbgen_16	P	E			manual-contexto		Apoyo a Joan Manuel Rios
+1264	fbgen_16	U	H			regla		
+1265	fbgen_16	U	H			regla		
+1266	fbgen_16	U	H			regla		
+1267	fbgen_16	P	H			regla		
+1268	fbgen_16	N	H			regla		
+1269	fbgen_16	P	H			regla		
+1270	fbgen_16	P	H			regla		
+1271	fbgen_16	P	H			regla		
+1272	fbgen_16	P	H			regla		
+1273	fbgen_16	P	H			regla		
+1274	fbgen_16	P	H			regla		
+1275	fbgen_16	P	H			regla		
+1276	fbgen_16	N	A			manual-contexto		Reclamo por el predial
+1277	fbgen_16	N	H			regla		
+1278	fbgen_16	U	H			regla		
+1279	fbgen_16	N	A			manual-contexto		Reclamo por el predial
+1280	fbgen_16	U	H			regla		
+1281	65954012	P	F		toro:p	manual-figura		
+1283	ig_18631	P	F		toro:p	manual-figura		
+1287	twitter_	U	A			regla-reincluido		
+1293	tikapi_7	U	I			manual-propia		
+1308	twitter_	N	C	u		manual-steven		
+1310	twitter_	P	E			manual-contexto		Propone a Matador
+1312	twitter_	N	E			manual-contexto	protesta	Alegacion no verificada sobre un candidato no identificado
+1313	twitter_	M	G	m		manual-steven		Valida la critica a la Alcaldia pero pide equilibrio
+1314	twitter_	N	A			manual-propia		
+1315	twitter_	N	A			manual-propia		
+1316	twitter_	N	A			manual-propia		
+1318	twitter_	U	X			manual-propia		
+1319	fbgen_16	N	E			manual-contexto	protesta	Alegacion no verificada sobre un precandidato no identificado
+1320	fbgen_16	N	E			manual-contexto	protesta	Alegacion no verificada sobre un candidato
+1321	fbgen_15	N	E			manual-contexto	protesta	Alegacion no verificada sobre un precandidato
+1322	twitter_	N	E			manual-contexto	protesta	Alegacion no verificada sobre un candidato
+1323	fbgen_11	U	E			regla-reincluido	protesta	
+1324	twitter_	N	E			manual-contexto	protesta	Alegacion no verificada sobre un candidato
+1325	twitter_	N	E			manual-contexto	protesta	Alegacion no verificada sobre un candidato
+1326	youtube_	U	E			manual-contexto		Pregunta
+1327	twitter_	N	E			manual-contexto	protesta	Alegacion no verificada sobre un candidato
+1330	fbgen_15	N	E			manual-contexto	protesta	Alegacion no verificada sobre un candidato
+1331	twitter_	U	I			manual-contexto		Dato sobre aspirantes
+1332	fbgen_17	N	E			manual-contexto	protesta	Alegacion no verificada sobre un candidato
+1333	twitter_	P	E			manual-contexto		Propone a Matador
+1336	fbgen_16	P	F		valencia:p	manual-figura		
+1339	39996438	U	I		valencia:u	manual-figura		
+1342	e5bdb160	U	I			manual-contexto		Articulo sobre el Fondo Milagro
+1344	c7dd8cad	U	I		toro:u;trejos:u	manual-figura		
+1348	twitter_	M	A			manual-propia		
+1349	fbgen_16	N	G			manual-contexto		Critica a la clase politica
+1354	tikapi_7	U	X			regla-reincluido		
+1355	tikapi_7	U	I			manual-propia		
+1358	youtube_	N	X			manual-contexto		Critica la produccion de un programa
+1359	youtube_	U	I		trejos:u	manual-figura		
+1362	fbgen_16	P	H			manual-contexto		Apoyo
+1363	fbgen_16	N	X			regla		
+1364	fbgen_16	U	X			regla		
+1366	fbgen_16	N	E			manual-contexto		Critica a quienes hablan de candidatos en vez de ayudar
+1367	fbgen_16	U	X			regla		
+1368	fbgen_16	N	A			regla		
+1369	fbgen_16	U	X			regla		
+1370	fbgen_16	N	X			manual-contexto		Insulto generico
+1371	fbgen_16	N	X			regla		
+1372	fbgen_16	U	X			regla		
+1374	fbgen_16	N	X			manual-contexto		Insulto generico
+1375	fbgen_16	N	X			manual-contexto		Insulto
+1377	fbgen_16	N	X			manual-contexto		Critica
+1379	fbgen_16	U	F		valencia:u	manual-figura		
+1380	fbgen_16	P	F		valencia:p	manual-figura		
+1381	fbgen_16	U	E			regla		
+1382	fbgen_16	P	F		valencia:p	manual-figura		
+1383	fbgen_16	U	F		valencia:u	manual-figura		
+1384	fbgen_16	U	X			regla		
+1385	fbgen_16	N	X			regla		
+1386	fbgen_16	N	X			manual-contexto		Critica
+1387	fbgen_16	N	X			manual-contexto		Critica
+1388	fbgen_16	U	X			manual-contexto		Insinuacion
+1389	fbgen_16	N	E			manual-contexto		Reclama caras nuevas
+1390	fbgen_16	N	H			manual-contexto		Pregunta por proyectos
+1391	fbgen_16	U	X			regla		
+1392	fbgen_16	P	F		valencia:p	manual-figura		
+1395	fbgen_16	P	F		toro:p	manual-figura		
+1396	fbgen_16	P	H			manual-contexto		Apoyo
+1397	youtube_	P	E			manual-contexto		Apoyo a un aspirante
+1398	twitter_	U	I			manual-contexto		Nota sobre nombramiento
+1401	229795d6	U	I		toro:u;valencia:u;trejos:u	manual-figura		
+1402	fbgen_16	U	X			manual-contexto		Comentario breve
+1403	fbgen_16	U	F		valencia:u	manual-figura		
+1404	fbgen_16	U	X			manual-contexto		Risas
+1405	fbgen_16	N	X			manual-contexto		Critica
+1406	fbgen_16	U	F		valencia:u	manual-figura		
+1407	fbgen_16	N	E			manual-contexto		Critica a los de siempre
+1408	fbgen_16	N	E			manual-contexto		Critica al discurso electoral
+1409	11991145	U	I			manual-contexto		Titular sobre el pulso por la Alcaldia
+1413	youtube_	U	X			manual-contexto		Comentario general
+1414	youtube_	N	E			manual-contexto		Critica a una aspirante por un error de geografia
+1415	db0569d4	U	I		toro:u	manual-figura		
+1416	youtube_	N	A			manual-contexto		Critica al Alcalde
+1419	39996438	U	I		toro:u	manual-figura		
+1420	ig_18181	P	F		toro:p	manual-figura		
+1421	twitter_	U	I		toro:u	manual-figura		
+1422	youtube_	N	A			manual-contexto		Critica a la administracion
+1423	twitter_	U	I		toro:u	manual-figura		
+1424	fbgen_29	U	H			regla-reincluido		
+1425	fbgen_29	M	H			manual-contexto		"Comentario en hilo de Steven sin nombrarlo: ""no es de mis agrados pero..."""
+1426	youtube_	P	I			manual-contexto		Agradecimiento por un programa
+1427	fbgen_29	U	H			regla-reincluido		
+1428	youtube_	U	I	u		manual-steven		
+1429	9b8c2fbb	U	I		toro:u	manual-figura		
+1431	fbgen_29	P	H			manual-contexto		Comentario en hilo de Steven sin nombrarlo
+1432	fbgen_29	U	H			regla-reincluido		
+1433	fbgen_29	N	H			manual-contexto		Comentario en hilo de Steven sin nombrarlo; insinuacion sin evidencia
+1434	fbgen_29	P	S	p		manual-steven		"Solo el nombre ""Steven"" en hilo propio"
+1435	tikapi_7	U	I			manual-propia		
+1436	fbgen_29	U	H			regla-reincluido		
+1437	fbgen_29	U	H			regla-reincluido		
+1438	fbgen_29	U	H			regla-reincluido		
+1439	fbgen_29	U	H			regla-reincluido		
+1440	fbgen_29	N	C			manual-contexto		Alerta por el agua
+1441	fbgen_29	P	S	p		manual-steven		"""stiven"" en hilo propio"
+1442	fbgen_29	U	H			manual-contexto		Comentario en hilo de Steven: pide transparencia en las ayudas
+1443	fbgen_29	U	H			regla-reincluido		
+1444	fbgen_29	N	H			manual-contexto		Comentario en hilo de Steven: reproche por el invitado
+1445	fbgen_29	P	S	p		manual-steven		"""Doctor Cardenas"" en hilo propio"
+1446	fbgen_29	P	S	p		manual-steven		"""Steven"" en hilo propio"
+1447	39996438	U	I	u		manual-steven		
+1458	youtube_	P	H			manual-contexto		Comentario en hilo de Steven sin nombrarlo
+1459	youtube_	U	I	u		manual-steven		
+1460	twitter_	N	S	n		manual-steven		
+1461	twitter_	N	S	n		manual-steven		
+1462	twitter_	U	S	u		manual-steven		
+1463	twitter_	P	S	p		manual-steven		
+1464	twitter_	P	A			manual-propia		
+1465	twitter_	P	S	p		manual-steven		
+1466	29322096	U	I			manual-contexto		Noticia sobre renuncia de secretario de gobierno
+1467	twitter_	U	I			manual-contexto		Noticia sobre renuncia de secretario de gobierno
+1470	twitter_	N	C	u		manual-steven		
+1471	twitter_	N	S	n		manual-steven		
+1473	59ff5525	U	I		valencia:u;trejos:u	manual-figura		
+1474	twitter_	U	A			manual-propia		
+1476	twitter_	N	X	u		manual-steven		
+1477	twitter_	U	C			manual-propia		
+1485	39996438	U	I		toro:u	manual-figura		
+1486	fbgen_17	N	C			manual-contexto		Reclamo por subsidios de arriendo
+1487	tikapi_7	U	I			manual-propia		
+1488	39996438	U	I		toro:u	manual-figura		
+1489	fbgen_19	N	A			manual-contexto		Reclamo a la Alcaldia
+1491	fbgen_19	N	A			manual-contexto		Reclamo a la Alcaldia
+1493	twitter_	U	A			manual-propia		
+1500	fbgen_17	U	X			manual-contexto		Oracion
+1501	39996438	U	I		toro:u	manual-figura		
+1511	twitter_	U	C	u		manual-steven		
+1512	twitter_	U	C	u		manual-steven		
+1513	39996438	U	I		toro:u	manual-figura		
+1514	twitter_	N	E			manual-contexto		Critica a la adulacion de posibles candidatos
+1515	twitter_	U	C	u		manual-steven		Desacuerdo de politica publica (pico y placa); no es juicio personal
+1516	twitter_	U	C	u		manual-steven		Desacuerdo de politica publica (pico y placa)
+1517	twitter_	N	A	u		manual-steven		
+1518	twitter_	U	A			manual-propia		
+1520	twitter_	N	A			manual-propia		
+1538	twitter_	N	A			manual-propia		
+1563	twitter_	N	A	u		manual-steven		
+1570	twitter_	N	A			manual-propia		
+1573	twitter_	N	A	u		manual-steven		
+1574	twitter_	P	S	p		manual-steven		
+1575	twitter_	U	C			manual-propia		

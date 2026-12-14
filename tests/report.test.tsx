@@ -1,15 +1,14 @@
 // @vitest-environment jsdom
 /**
- * Informe ejecutivo: estructura de seis capítulos, cifras del texto = cifras de la base,
- * evidencias con enlace y navegación por botones, teclado y dirección (hash).
+ * Informe ejecutivo: seis capítulos, cifras del texto = cifras de la base, lenguaje sin tecnicismos,
+ * comentarios con enlace y navegación por botones, teclado y dirección (hash).
  */
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MotionGlobalConfig } from 'motion/react';
-import { buildStory, EVIDENCIAS, REGISTROS } from '../src/report/story';
+import { buildStory, diaLargo, REGISTROS } from '../src/report/story';
 import Report, { CHAPTERS } from '../src/report/Report';
 import { fmt } from '../src/lib/format';
-import { FIGURAS } from '../src/lib/config';
 
 const story = buildStory();
 
@@ -30,15 +29,9 @@ const texto = () => document.querySelector('main')?.textContent ?? '';
 const pantallas = CHAPTERS.flatMap((c) => c.steps.map((_, k) => `#/${c.id}${k ? `/${k}` : ''}`));
 
 describe('estructura', () => {
-  it('seis capítulos con los nombres pedidos', () => {
-    expect(CHAPTERS.map((c) => c.label)).toEqual([
-      'Portada',
-      'La conversación',
-      'Steven Cárdenas',
-      'Las otras figuras',
-      '¿De qué habla Pereira?',
-      'Voces ciudadanas y conclusiones',
-    ]);
+  it('seis capítulos y siete pantallas como máximo', () => {
+    expect(CHAPTERS.map((c) => c.label)).toEqual(['Portada', '¿Qué está pasando?', 'Steven Cárdenas', 'Las otras figuras', 'Los temas', 'Voces y hallazgos']);
+    expect(pantallas.length).toBeLessThanOrEqual(7);
   });
 
   it('la navegación lateral lista los seis capítulos', () => {
@@ -47,121 +40,141 @@ describe('estructura', () => {
     for (const c of CHAPTERS) expect(nav.textContent).toContain(c.label);
   });
 
-  it('cada pantalla se dibuja sin errores, con un titular y sin filtros globales', () => {
+  it('cada pantalla se dibuja sin errores, con un titular y sin filtros globales ni tablas', () => {
     for (const h of pantallas) {
       const { unmount } = abrir(h);
       expect(document.querySelector('main section'), h).toBeTruthy();
       if (h !== '#/portada') expect(headline().length, h).toBeGreaterThan(15);
-      expect(document.querySelectorAll('select, input[type="search"], input[type="checkbox"]'), h).toHaveLength(0);
+      expect(document.querySelectorAll('select, input, table'), h).toHaveLength(0);
+      unmount();
+    }
+  });
+});
+
+describe('titulares en lenguaje sencillo', () => {
+  it('Steven y los temas usan los titulares pedidos', () => {
+    abrir('#/steven');
+    expect(headline()).toBe('¿Qué opinan quienes mencionan a Steven?');
+    cleanup();
+    abrir('#/temas');
+    expect(headline()).toBe('Estos son los temas que más se repiten cuando se habla de Pereira');
+  });
+
+  it('ninguna pantalla pública usa vocabulario técnico ni enlaza descargas de auditoría', () => {
+    const prohibido = /atribuci[oó]n|contextual|reglas? l[eé]xic|auditor[ií]a|pipeline|validaci[oó]n|deduplic|depuraci[oó]n|taxonom|Brand24|Sentione|Power BI|homónim|clasificaci[oó]n autom/i;
+    for (const h of pantallas) {
+      const { unmount } = abrir(h);
+      expect(document.body.textContent ?? '', h).not.toMatch(prohibido);
+      expect(document.querySelectorAll('a[download]'), h).toHaveLength(0);
+      unmount();
+    }
+  });
+
+  it('cada pantalla cierra con una conclusión de dos frases como máximo', () => {
+    for (const h of ['#/pereira', '#/steven', '#/figuras', '#/temas']) {
+      const { unmount } = abrir(h);
+      const conclusion = [...document.querySelectorAll('main p')].filter((p) => p.className.includes('text-navy-900') && p.className.includes('leading-relaxed')).pop();
+      expect(conclusion, h).toBeTruthy();
+      const frases = (conclusion!.textContent ?? '').split(/(?<=[.!?])\s+/).filter(Boolean);
+      expect(frases.length, h).toBeLessThanOrEqual(2);
       unmount();
     }
   });
 });
 
 describe('cifras del texto = cifras de la base', () => {
-  it('la portada muestra el total analizado y el período', () => {
+  it('la portada muestra el total y las publicaciones de Steven o sobre él', () => {
     abrir('#/portada');
     expect(texto()).toContain(fmt(story.total));
-    expect(document.body.textContent).toMatch(/Pereira en Conversación/);
+    expect(texto()).toContain(fmt(story.steven.total));
+    expect(texto()).toMatch(/15 de septiembre al 14 de diciembre de 2026/);
+    expect(texto()).toMatch(/no es una encuesta ni mide intención de voto/i);
   });
 
-  it('el capítulo de Steven cita sus propias publicaciones y las menciones de terceros', () => {
+  it('¿Qué está pasando?: cifra protagonista, semanas pico y su peso salen de la base', () => {
+    abrir('#/pereira');
+    const t = texto();
+    expect(t).toContain(fmt(story.total));
+    for (const p of story.peaks) expect(t).toContain(diaLargo(p.week));
+    expect(story.peaks).toHaveLength(2);
+    expect(t).toContain(`${Math.round(story.peaksShare)} %`);
+    expect(story.weekly.reduce((a, w) => a + w.total, 0)).toBe(story.total);
+  });
+
+  it('Steven: cifras de terceros, propias y de cada tipo de opinión', () => {
     abrir('#/steven');
     const t = texto();
-    expect(t).toContain(String(story.steven.own));
-    expect(t).toContain(String(story.steven.third));
-    expect(t).toContain(String(story.steven.total));
+    expect(t).toContain(fmt(story.steven.third));
+    expect(t).toContain(fmt(story.steven.own));
+    for (const o of story.steven.opiniones) expect(t).toContain(fmt(o.n));
+    expect(story.steven.opiniones.reduce((a, o) => a + o.n, 0)).toBe(story.steven.third);
+    expect(t).toMatch(/no se cuentan como críticas a Steven/);
   });
 
-  it('Steven: la pantalla de sentimiento nombra la cifra de terceros y aclara que la crítica a la ciudad no es crítica a él', () => {
-    abrir('#/steven/1');
-    expect(texto()).toContain(String(story.steven.third));
-    expect(texto()).toMatch(/ciudad|reconstrucci/i);
-  });
-
-  it('las otras figuras: mencionan las seis, con las menciones directas reales', () => {
+  it('Las otras figuras: las seis figuras con sus menciones reales y sin ranking de favorabilidad', () => {
     abrir('#/figuras');
     const t = texto();
-    for (const f of story.figures.filter((x) => x.id !== 'steven')) {
-      const info = FIGURAS.find((i) => i.id === f.id)!;
-      expect(t, info.nombre).toContain(info.nombre);
+    expect(story.figures).toHaveLength(6);
+    for (const f of story.figures) {
+      expect(t).toContain(f.nombre);
+      expect(f.n).toBe(REGISTROS.filter((r) => r.dm.includes(f.id) && !r.own && r.pr !== f.id).length);
     }
-    for (const f of story.figures) expect(t).toContain(String(f.direct));
+    expect(t).toMatch(/no cuánto apoyo tiene/);
+    expect(t).not.toMatch(/favorabilidad|popularidad|encuesta|candidat[oa] inscrit/i);
   });
 
-  it('las otras figuras: no hay ranking ni afirmaciones de candidatura inscrita', () => {
-    for (const h of ['#/figuras', '#/figuras/1']) {
-      const { unmount } = abrir(h);
-      const t = texto();
-      expect(t).not.toMatch(/candidat[oa] (confirmad|inscrit)[oa]\b(?!.*(sin|no))/i);
-      expect(t.replace(/No es un ranking\./, '')).not.toMatch(/ranking|favorit|mejor posicionad|ganar[áa]/i);
-      if (h === '#/figuras') expect(t).toMatch(/No es un ranking/);
-      unmount();
+  it('Los temas: entre tres y cuatro asuntos, cada uno con su cifra y una frase', () => {
+    abrir('#/temas');
+    const t = texto();
+    expect(story.topics.length).toBeGreaterThanOrEqual(3);
+    expect(story.topics.length).toBeLessThanOrEqual(4);
+    for (const tema of story.topics) {
+      expect(t).toContain(fmt(tema.n));
+      expect(t).toContain(tema.label);
+      expect(tema.frase.length).toBeGreaterThan(20);
     }
-    abrir('#/figuras/1');
-    expect(headline()).toMatch(/ninguna candidatura inscrita verificada/);
-    expect(texto()).toMatch(/Diana Cristina Grisales|no se cuentan/);
-  });
-
-  it('¿De qué habla Pereira?: el tema líder y su cifra salen de la base', () => {
-    abrir('#/ciudad');
-    const top = story.topics.filter((t) => t.id !== 'ele').sort((a, b) => b.n - a.n)[0];
-    expect(texto()).toContain(String(top.n));
-  });
-
-  it('la pantalla de tono muestra negativos por revisión y por Brand24, distintos entre sí', () => {
-    abrir('#/voces');
-    expect(headline()).toContain(String(story.sentiment.revision.N));
-    expect(headline()).toContain(String(story.sentiment.brand24.negativo));
+    expect(t).toContain(`${Math.round(story.cityShare)} %`);
   });
 });
 
-describe('voces y conclusiones', () => {
-  it('muestra entre seis y nueve comentarios reales con enlace, fecha, plataforma y contexto', () => {
-    abrir('#/voces/1');
-    const cards = [...document.querySelectorAll('article')];
-    expect(cards.length).toBe(EVIDENCIAS.length);
-    expect(cards.length).toBeGreaterThanOrEqual(6);
-    expect(cards.length).toBeLessThanOrEqual(9);
-    for (const [i, c] of cards.entries()) {
-      const link = c.querySelector('a[href^="https://"]');
-      expect(link?.getAttribute('target'), `tarjeta ${i}`).toBe('_blank');
-      expect(link?.getAttribute('rel')).toMatch(/noreferrer/);
-      expect(c.textContent).toContain(EVIDENCIAS[i].plataforma);
-      expect(c.textContent).toMatch(/\d{1,2} de \w+|\d{1,2}\/\d{1,2}|\d{4}/);
-      expect(c.textContent).toContain(EVIDENCIAS[i].texto.slice(0, 30));
+describe('voces y hallazgos', () => {
+  it('muestra entre cuatro y cinco comentarios reales con enlace, fecha, plataforma y contexto', () => {
+    abrir('#/voces');
+    expect(story.voces.length).toBeGreaterThanOrEqual(4);
+    expect(story.voces.length).toBeLessThanOrEqual(5);
+    const enlaces = [...document.querySelectorAll('main a[href^="https://"]')];
+    expect(enlaces).toHaveLength(story.voces.length);
+    for (const e of story.voces) {
+      expect(texto()).toContain(e.texto.slice(0, 30));
+      expect(enlaces.some((a) => a.getAttribute('href') === e.url), `fila ${e.fila}`).toBe(true);
     }
-    expect(headline()).toMatch(/Ocho voces/);
-    expect(EVIDENCIAS).toHaveLength(8);
+    for (const a of enlaces) {
+      expect(a.getAttribute('target')).toBe('_blank');
+      expect(a.getAttribute('rel')).toMatch(/noreferrer/);
+    }
+    expect(new Set(story.voces.map((e) => e.tono)).size).toBeGreaterThanOrEqual(3);
   });
 
-  it('«Ver contexto» abre el detalle y Escape lo cierra sin cambiar de pantalla', async () => {
+  it('cinco hallazgos con cifras que coinciden con la base, y la nota de método breve', () => {
     abrir('#/voces/1');
-    await act(async () => fireEvent.click(screen.getAllByRole('button', { name: 'Ver contexto' })[0]));
-    const dialog = screen.getByRole('dialog');
-    expect(dialog.textContent).toContain(EVIDENCIAS[0].texto.slice(0, 30));
-    await act(async () => fireEvent.keyDown(window, { key: 'ArrowRight' }));
-    expect(window.location.hash).toBe('#/voces/1');
-    await act(async () => fireEvent.keyDown(window, { key: 'Escape' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
-  });
-
-  it('cierra con cinco conclusiones como máximo y enlaza la auditoría descargable', () => {
-    abrir('#/voces/2');
-    expect(headline()).toMatch(/conclusiones/i);
-    expect(story.conclusions.length).toBeLessThanOrEqual(5);
-    for (const c of story.conclusions) expect(texto()).toContain(c.title);
-    const audit = [...document.querySelectorAll('a[download]')];
-    expect(audit.length).toBeGreaterThan(0);
-    expect(audit[0].getAttribute('href')).toMatch(/data\/auditoria\.csv$/);
-  });
-
-  it('señala límites de la muestra y no infiere intención de voto', () => {
-    abrir('#/voces/2');
     const t = texto();
-    expect(t).toMatch(/no (mide|representa|permite)|límite/i);
-    expect(t).toMatch(/no mide intención de voto, probabilidad de ganar ni representa a la población/);
-    expect(t.replace(/no mide intención de voto, probabilidad de ganar/, '')).not.toMatch(/ganar[áa]|probabilidad de ganar|intención de voto de los/i);
+    expect(story.hallazgos).toHaveLength(5);
+    for (const h of story.hallazgos) {
+      expect(t).toContain(h.title);
+      expect(h.cifra + h.text).toMatch(/\d/);
+    }
+    expect(t).toContain(fmt(story.steven.total));
+    expect(t).toContain(fmt(story.steven.opiniones[0].n));
+    expect(t).toContain(fmt(story.steven.opiniones[1].n));
+    expect(t).toMatch(/No es una encuesta ni mide intención de voto/);
+    expect(t).not.toMatch(/ganar[áa]|probabilidad de ganar|votar[áa]n/i);
+  });
+
+  it('los hallazgos reconocen el límite de la muestra: audiencia de Steven', () => {
+    const limite = story.hallazgos.at(-1)!;
+    expect(limite.text).toMatch(/No mide a toda la ciudad ni la intención de voto/);
+    const propios = REGISTROS.filter((r) => r.own || r.hilo.includes('steven')).length;
+    expect(limite.cifra).toBe(`${Math.round((propios / story.total) * 100)} %`);
   });
 });
 
@@ -170,21 +183,17 @@ describe('navegación', () => {
     render(<Report />);
     expect(screen.getByRole('button', { name: 'Anterior' }).hasAttribute('disabled')).toBe(true);
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Siguiente' })));
-    expect(window.location.hash).toBe('#/conversacion');
+    expect(window.location.hash).toBe('#/pereira');
     await act(async () => fireEvent.keyDown(window, { key: 'ArrowRight' }));
     expect(window.location.hash).toBe('#/steven');
-    await act(async () => fireEvent.keyDown(window, { key: 'ArrowRight' }));
-    expect(window.location.hash).toBe('#/steven/1');
-    await act(async () => fireEvent.keyDown(window, { key: 'ArrowRight' }));
-    expect(window.location.hash).toBe('#/figuras');
     await act(async () => fireEvent.keyDown(window, { key: 'ArrowLeft' }));
-    expect(window.location.hash).toBe('#/steven/1');
+    expect(window.location.hash).toBe('#/pereira');
   });
 
   it('Inicio y Fin saltan a los extremos y el botón siguiente se desactiva en la última pantalla', async () => {
     render(<Report />);
     await act(async () => fireEvent.keyDown(window, { key: 'End' }));
-    expect(window.location.hash).toBe('#/voces/2');
+    expect(window.location.hash).toBe('#/voces/1');
     expect(screen.getByRole('button', { name: 'Siguiente' }).hasAttribute('disabled')).toBe(true);
     await act(async () => fireEvent.keyDown(window, { key: 'Home' }));
     expect(window.location.hash).toBe('#/portada');
@@ -201,8 +210,8 @@ describe('navegación', () => {
   });
 
   it('el menú lateral cambia de capítulo y respeta el hash directo', async () => {
-    abrir('#/ciudad/1');
-    expect(screen.getByRole('navigation', { name: 'Capítulos' }).querySelector('[aria-current="step"]')?.textContent).toBe('¿De qué habla Pereira?');
+    abrir('#/temas');
+    expect(screen.getByRole('navigation', { name: 'Capítulos' }).querySelector('[aria-current="step"]')?.textContent).toBe('Los temas');
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Las otras figuras' })));
     expect(window.location.hash).toBe('#/figuras');
   });
@@ -211,18 +220,16 @@ describe('navegación', () => {
     abrir('#/inexistente');
     expect(document.querySelector('main section')?.getAttribute('aria-label')).toBe('Portada');
     cleanup();
-    abrir('#/steven/9');
-    expect(document.querySelector('main section')?.getAttribute('aria-label')).toBe('Steven Cárdenas: Sentimiento hacia él');
+    abrir('#/voces/9');
+    expect(document.querySelector('main section')?.getAttribute('aria-label')).toBe('Voces y hallazgos: Hallazgos');
   });
 });
 
 describe('contenido que no debe aparecer', () => {
-  it('ninguna pantalla muestra totales brutos de otras búsquedas ni textos de usuarios identificables', () => {
+  it('ninguna pantalla muestra usuarios identificables', () => {
     for (const h of pantallas) {
       const { unmount } = abrir(h);
       const t = document.body.textContent ?? '';
-      expect(t, h).not.toMatch(/Sentione|Power BI/i);
-      // Solo puede verse la cuenta pública de Steven dentro de las citas; ningún otro usuario.
       expect(t.replace(/@(Steven_Cardenas|usuario)/g, ''), h).not.toMatch(/@\w{3,}/);
       unmount();
     }

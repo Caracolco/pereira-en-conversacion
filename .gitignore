@@ -7,3 +7,5 @@ data/fuente/*
 !data/fuente/.gitkeep
 data/fuente.local/
 
+__pycache__/
+*.pyc

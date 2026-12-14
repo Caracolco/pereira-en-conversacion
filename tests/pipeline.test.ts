@@ -151,12 +151,12 @@ describe('clasificación de sentimientos', () => {
   const rev = leerRevision(leer('data/revision/revision.tsv'));
 
   it('cada fila de la revisión usa categorías válidas y deja un origen auditable', () => {
-    expect(rev.size).toBeGreaterThan(500);
+    expect(rev.size).toBeGreaterThan(3000);
     for (const r of rev.values()) {
       expect('PNUMD', `fila ${r.fila}`).toContain(r.sg);
       expect(['S', 'F', 'H', 'A', 'G', 'C', 'E', 'I', 'X'], `fila ${r.fila}`).toContain(r.obj);
       if (r.ss) expect('pnumd').toContain(r.ss);
-      expect(['manual-steven', 'manual-propia', 'manual-figura', 'manual-contexto', 'regla', 'regla-reincluido']).toContain(r.origen);
+      expect(['manual-steven', 'manual-propia', 'manual-figura', 'manual-contexto', 'regla', 'regla-reincluido', 'regla-propia']).toContain(r.origen);
     }
   });
 

@@ -10,20 +10,20 @@ export interface Contexto {
 
 const PATRONES: Record<FiguraId, { nombre: RegExp; cuenta?: RegExp; apellido?: RegExp; pila?: RegExp }> = {
   steven: {
-    nombre: /\bst(?:e|i)ven\s+c[aá]rdenas\b/i,
+    nombre: /\b[eE]?st(?:e|i)ven\s+c[aá]rdenas\b/i,
     cuenta: /steven_?cardenas|somosstevencardenas|stevencardenas1?\b/i,
-    apellido: /\b(?:doctor|doc\.?|dr\.?|sr\.?|se[nñ]or)\s+c[aá]rdenas\b/i,
-    pila: /\bst(?:e|i)ven\b/i,
+    apellido: /\b(?:(?:doctor|doc\.?|dr\.?|sr\.?|se[nñ]or)\s+)?c[aá]rdenas\b/i,
+    pila: /\b[eE]?st(?:e|i)ven\b/i,
   },
   toro: { nombre: /\bcristian\s+(?:\w+\s+)?toro\b(?:\s+calle)?|\btoro\s+calle\b/i },
-  valencia: { nombre: /\bjuan\s+carlos\s+valencia\b(?:\s+montoya)?/i },
-  trejos: { nombre: /\bjorge\s+mario\s+trejos\b/i },
+  valencia: { nombre: /\bjuan\s+carlos\s+valencia\b(?!\s+grisales)(?:\s+montoya)?/i },
+  trejos: { nombre: /\b(?:jorge\s+)?mario\s+trejos\b/i },
   grisales: { nombre: /\bpaola(?:\s+andrea)?\s+grisales\b/i },
   merheg: { nombre: /\bhabib\s+merhe[gj]\b/i },
 };
 
 /** «Steven Gallego», «Steven Pérez»: otra persona que comparte nombre de pila. */
-const OTRO_STEVEN = /\b[Ss](?:te|ti)ven\s+(?!C[aá]rdenas|c[aá]rdenas)\p{Lu}\p{Ll}+/u;
+const OTRO_STEVEN = /\b[Ee]?[Ss](?:te|ti)ven\s+(?!C[aá]rdenas|c[aá]rdenas|Gracias|Muchas|Cu[eé]nt|Ojal[aá]|Usted|Ud\b|Tienes?|Siga|Vamos|Feliz|Pero|Por\b|Para|Buen|Mil\b|Como|Cuando|Qu[eé]\b|Ya\b|Si\b|No\b|Yo\b|Te\b|Le\b|Me\b|Es\b|Eres|Excelente|Gran)\p{Lu}\p{Ll}+/u;
 /** Texto donde «Steven»/«Stiven» sigue a otro nombre propio completo (p. ej., «Steven Gerrard»). */
 const FUTBOLISTAS = /\bsteven\s+(gerrard|bergwijn|seagal|spielberg|universe)\b/i;
 
@@ -77,6 +77,14 @@ export function esCuentaPropiaSteven(autor: string, plataforma: string): boolean
   if (/(^|[\s@(])(steven_?cardenas|somosstevencardenas|stevencardenas1?)(\)|$|\s)/.test(a)) return true;
   if (plataforma === 'Facebook' && /^steven c[aá]rdenas$/.test(a)) return true;
   return false;
+}
+
+/** Cuentas propias de las otras figuras del estudio (publicaciones de ellas mismas, no menciones de terceros). */
+export function figuraPropia(autor: string): FiguraId | undefined {
+  const a = limpiar(autor).toLowerCase();
+  if (/jvalenciamontoy|^juan carlos valencia montoya/.test(a)) return 'valencia';
+  if (/cristiantorocalle/.test(a)) return 'toro';
+  return undefined;
 }
 
 /** El registro cuelga de una publicación o video de la cuenta de Steven. */

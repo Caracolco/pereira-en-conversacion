@@ -1,0 +1,309 @@
+{
+ "generado": "2026-12-14",
+ "primeraAuditoria": {
+  "original": 1575,
+  "incluidos": 505,
+  "excluidos": 1059,
+  "revisar": 7,
+  "duplicados": 4,
+  "steven": 118,
+  "propias": 37,
+  "terceros": 81
+ },
+ "exportacionCompleta": {
+  "registros": 5216,
+  "idsUnicos": 5212,
+  "filasRepetidas": 4,
+  "idsNuevos": 3641,
+  "idsPrimeraAuditoria": 1571
+ },
+ "duplicadosPorId": 4,
+ "duplicadosCoinciden": true,
+ "decisiones": {
+  "porEstadoFinal": {
+   "incluido": 3446,
+   "excluido": 1766,
+   "duplicado": 4
+  },
+  "porCambio": {
+   "nueva": 3641,
+   "ninguno": 1512,
+   "reincluido": 39,
+   "excluido_en_revision": 24
+  },
+  "incluidosNuevos": 2919,
+  "excluidosNuevos": 722,
+  "motivoExcluidosNuevos": {
+   "Reacción breve (emoji, saludo o frase corta) sin contenido analizable": 703,
+   "Video sin texto que se pueda analizar": 3,
+   "Homónimo": 6,
+   "Condolencias sin relación con asuntos públicos": 2,
+   "Asunto de otra ciudad (Barranquilla)": 1,
+   "Asunto de otro municipio (Dosquebradas)": 2,
+   "Solo etiqueta a Steven, sin contenido": 1,
+   "Territorio ajeno a Pereira": 2,
+   "Anuncio de venta de una casa sin relación con el debate público": 1,
+   "Asunto de otro municipio (Apía)": 1
+  }
+ },
+ "origenes": {
+  "regla": 2568,
+  "regla-propia": 389,
+  "manual-figura": 81,
+  "manual-steven": 203,
+  "regla-reincluido": 27,
+  "manual-contexto": 139,
+  "manual-propia": 39
+ },
+ "replicasTextuales": 10,
+ "textosConMojibake": 10,
+ "mojibakeSinReparar": 4,
+ "diferenciasAtribucion": [
+  {
+   "fila": 80,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 230,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 337,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 377,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 1130,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 1208,
+   "auditoria": "",
+   "revision": "",
+   "variante": "stevencardenas"
+  },
+  {
+   "fila": 1956,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 1989,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 2496,
+   "auditoria": "",
+   "revision": "",
+   "variante": "stevencardenas"
+  },
+  {
+   "fila": 2619,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 2643,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 2662,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 2671,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 2672,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 2805,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 2810,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 2813,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 2965,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 3330,
+   "auditoria": "",
+   "revision": "steven",
+   "variante": "STIVEN CÁRDENAS"
+  },
+  {
+   "fila": 3368,
+   "auditoria": "",
+   "revision": "steven",
+   "variante": "Stiven Cárdenas"
+  },
+  {
+   "fila": 3512,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 3606,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 3861,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4360,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4368,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4504,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4594,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4610,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4614,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4619,
+   "auditoria": "",
+   "revision": "steven",
+   "variante": "Steven"
+  },
+  {
+   "fila": 4631,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4632,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4633,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4634,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4636,
+   "auditoria": "",
+   "revision": "steven",
+   "variante": "stiven"
+  },
+  {
+   "fila": 4637,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4638,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4639,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  },
+  {
+   "fila": 4640,
+   "auditoria": "",
+   "revision": "steven",
+   "variante": "Doctor cárdenas"
+  },
+  {
+   "fila": 4641,
+   "auditoria": "",
+   "revision": "steven",
+   "variante": "Steven"
+  },
+  {
+   "fila": 4669,
+   "auditoria": "",
+   "revision": "",
+   "variante": ""
+  }
+ ]
+}

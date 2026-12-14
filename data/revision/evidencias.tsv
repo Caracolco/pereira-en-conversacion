@@ -1,9 +1,6 @@
-fila	etiqueta	contexto	nota	fuente	desde	hasta
-1574	Positivo hacia Steven	Respuesta a una publicación de Steven Cárdenas en X				
-151	Negativo hacia Steven	Respuesta a una publicación de Steven Cárdenas en X sobre los seguros y la reconstrucción	La crítica se refiere a su silencio frente al Gobierno nacional			
-672	Mixto hacia Steven	Respuesta en X a las denuncias de Steven sobre la reconstrucción	Aprecia las denuncias, pero sospecha de una aspiración política			
-144	Pregunta a Steven: sin valoración	Respuesta a Steven en X sobre el costo de la reconstrucción	Pide propuestas; no es un elogio ni un insulto			
-674	Denuncia sobre la ciudad: no es crítica a Steven	Damnificado que usa la cuenta de Steven para pedir que se investigue a la oficina municipal de gestión del riesgo	El reclamo apunta a la administración, no a Steven			
-50	Informativo: alegación, no hecho probado	Publicación de un medio sobre la queja de una veeduría relacionada con una entrega de computadores	El propio texto aclara que no se ha establecido ninguna irregularidad	Nación Colombia		
-1210	Positivo hacia Cristian Toro	Comentario en una publicación promocional de Cristian Toro en Facebook	Coincide con el tono de la publicación; no mide apoyo electoral			
-1486	Reclamo a la Alcaldía	Comentario en un video de la Alcaldía sobre apoyos a vendedores informales	El reclamo es sobre subsidios de arriendo, no sobre una persona			
+fila	etiqueta	contexto	tono	fuente	desde	hasta
+741	Favorable a Steven	Comentario en un video de Steven	favorable	Usuario de TikTok		
+346	Favorable a Steven	Comentario en un video de Steven	favorable	Usuario de TikTok	usted fue el que más	contienda electoral.
+1199	Crítico con Steven	Respuesta a una publicación de Steven	critico	Usuario de X		reconstrucción de Pereira.
+808	Crítico con Steven	Comentario en un video de Steven	critico	Usuario de TikTok		
+1168	Pregunta ciudadana	Respuesta a una publicación de Steven	neutral	Usuario de X	Cuál es su programa	

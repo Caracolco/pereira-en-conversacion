@@ -130,7 +130,7 @@ export const FIGURAS: FiguraInfo[] = [
     rol: 'Nombre que consta en el listado oficial del Concejo de Pereira (consulta del 14 de diciembre de 2026)',
     estado: 'Figura del debate público; figurar en el listado no equivale a una candidatura inscrita',
     variantes: 'Paola Andrea Grisales, Paola Grisales',
-    cobertura: 'Sin menciones en la búsqueda. Dos comentarios que dicen «Grisales» se refieren a Diana Cristina Grisales y no se cuentan',
+    cobertura: 'Una sola mención directa en la base; cobertura muy baja. Los comentarios que dicen «Grisales» sin más se refieren a otras personas y no se cuentan',
   },
   {
     id: 'merheg',
@@ -138,7 +138,7 @@ export const FIGURAS: FiguraInfo[] = [
     rol: 'Figura política regional citada en una columna de opinión del 30 de noviembre de 2026',
     estado: 'La columna especula con una posible aspiración; no confirma candidatura',
     variantes: 'Habib Merheg',
-    cobertura: 'Sin menciones en la búsqueda de Brand24',
+    cobertura: 'Sin menciones en la muestra',
   },
 ];
 
@@ -154,4 +154,13 @@ export const PRIMERA_AUDITORIA = {
   steven: 118,
   propias: 37,
   terceros: 81,
+};
+
+/** Exportación completa de Brand24 (consulta ampliada). */
+export const EXPORTACION_COMPLETA = {
+  registros: 5216,
+  idsUnicos: 5212,
+  filasRepetidas: 4,
+  idsNuevos: 3641,
+  idsPrimeraAuditoria: 1571,
 };

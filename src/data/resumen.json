@@ -1,339 +1,54 @@
 {
  "generado": "2026-12-14",
- "primeraAuditoria": {
-  "original": 1575,
-  "incluidos": 505,
-  "excluidos": 1059,
-  "revisar": 7,
-  "duplicados": 4,
-  "steven": 118,
-  "propias": 37,
-  "terceros": 81
+ "exportacion": {
+  "registros": 5216,
+  "idsUnicos": 5212
  },
- "idsUnicos": 1571,
- "duplicadosPorId": 4,
- "duplicadosCoinciden": true,
- "exclusiones": {
-  "busquedaAjena": 870,
-  "sinVinculo": 113,
-  "homonimoDeportivo": 76
- },
- "revision": {
-  "reincluidos": 39,
-  "excluidos": 17,
-  "finales": 527,
-  "origenes": {
-   "manual-figura": 47,
-   "regla-reincluido": 27,
-   "manual-contexto": 139,
-   "manual-steven": 87,
-   "manual-propia": 39,
-   "regla": 188
-  }
- },
+ "pertinentes": 3446,
  "terminos": [
   {
+   "label": "Subsidios y arriendo",
+   "n": 128
+  },
+  {
    "label": "Empleo y nómina",
-   "n": 20
+   "n": 121
   },
   {
    "label": "Seguros y aseguradoras",
-   "n": 14
+   "n": 80
   },
   {
-   "label": "Predial",
-   "n": 13
-  },
-  {
-   "label": "Demoliciones",
-   "n": 11
-  },
-  {
-   "label": "Aeropuerto",
-   "n": 10
-  },
-  {
-   "label": "Subsidios y arriendo",
-   "n": 8
+   "label": "Movilidad y vías",
+   "n": 73
   },
   {
    "label": "Fondo Milagro",
-   "n": 6
+   "n": 65
+  },
+  {
+   "label": "Servicios públicos",
+   "n": 56
+  },
+  {
+   "label": "Predial e impuestos",
+   "n": 39
+  },
+  {
+   "label": "Salud",
+   "n": 38
+  },
+  {
+   "label": "Demoliciones",
+   "n": 35
+  },
+  {
+   "label": "Aeropuerto",
+   "n": 31
   },
   {
    "label": "Pico y placa",
-   "n": 4
-  }
- ],
- "comparacionSteven": {
-  "revision": {
-   "u": 51,
-   "p": 7,
-   "n": 18,
-   "m": 5
-  },
-  "excel": {
-   "u": 71,
-   "p": 4,
-   "n": 3,
-   "d": 3
-  },
-  "brand24": {
-   "vacio": 7,
-   "neutral": 56,
-   "negativo": 16,
-   "positivo": 2
-  }
- },
- "replicasTextuales": 2,
- "textosConMojibake": 9,
- "mojibakeSinReparar": 3,
- "diferenciasAtribucion": [
-  {
-   "fila": 12,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 16,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 32,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 34,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 138,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 153,
-   "auditoria": "",
-   "revision": "",
-   "variante": "stevencardenas"
-  },
-  {
-   "fila": 649,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 652,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 688,
-   "auditoria": "",
-   "revision": "",
-   "variante": "stevencardenas"
-  },
-  {
-   "fila": 759,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 783,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 799,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 808,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 809,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 936,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 941,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 944,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1037,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1191,
-   "auditoria": "",
-   "revision": "steven",
-   "variante": "STIVEN CÁRDENAS"
-  },
-  {
-   "fila": 1228,
-   "auditoria": "",
-   "revision": "steven",
-   "variante": "Stiven Cárdenas"
-  },
-  {
-   "fila": 1287,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1323,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1354,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1424,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1425,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1427,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1431,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1432,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1433,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1434,
-   "auditoria": "",
-   "revision": "steven",
-   "variante": "Steven"
-  },
-  {
-   "fila": 1436,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1437,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1438,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1439,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1441,
-   "auditoria": "",
-   "revision": "steven",
-   "variante": "stiven"
-  },
-  {
-   "fila": 1442,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1443,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1444,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
-  },
-  {
-   "fila": 1445,
-   "auditoria": "",
-   "revision": "steven",
-   "variante": "Doctor cárdenas"
-  },
-  {
-   "fila": 1446,
-   "auditoria": "",
-   "revision": "steven",
-   "variante": "Steven"
-  },
-  {
-   "fila": 1458,
-   "auditoria": "",
-   "revision": "",
-   "variante": ""
+   "n": 5
   }
  ]
 }

@@ -113,7 +113,7 @@ body {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.9);
+    transform: scale(1.5);
   }
 }
 
@@ -124,9 +124,9 @@ body {
 }
 
 .dot-focus {
-  animation:
-    dot-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both,
-    dot-pulse 0.9s ease-in-out both;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

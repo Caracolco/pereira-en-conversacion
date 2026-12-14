@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { ArrowLeft, ArrowRight, Download } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { fmtDate } from '../lib/format';
 import { buildStory, type Story } from './story';
-import { AUDIT_URL, EASE } from './ui';
+import { EASE } from './ui';
 import Portada from './chapters/Portada';
-import Conversacion from './chapters/Conversacion';
-import { StevenPresencia, StevenSentimiento } from './chapters/Steven';
-import { FigurasEstado, FigurasMenciones } from './chapters/Figuras';
-import { CiudadCriticas, CiudadTemas } from './chapters/Ciudad';
-import { VocesConclusiones, VocesEvidencias, VocesTono } from './chapters/Voces';
+import Pereira from './chapters/Pereira';
+import Steven from './chapters/Steven';
+import Figuras from './chapters/Figuras';
+import Temas from './chapters/Temas';
+import { VocesCitas, VocesHallazgos } from './chapters/Voces';
 
 interface Chapter {
   id: string;
@@ -21,16 +21,11 @@ interface Chapter {
 
 export const CHAPTERS: Chapter[] = [
   { id: 'portada', label: 'Portada', steps: [''], render: (s, _, go) => <Portada s={s} onStart={() => go(1)} /> },
-  { id: 'conversacion', label: 'La conversación', steps: [''], render: (s) => <Conversacion s={s} /> },
-  { id: 'steven', label: 'Steven Cárdenas', steps: ['Presencia', 'Sentimiento hacia él'], render: (s, step) => (step === 1 ? <StevenSentimiento s={s} /> : <StevenPresencia s={s} />) },
-  { id: 'figuras', label: 'Las otras figuras', steps: ['Menciones directas', 'Quiénes son'], render: (s, step) => (step === 1 ? <FigurasEstado /> : <FigurasMenciones s={s} />) },
-  { id: 'ciudad', label: '¿De qué habla Pereira?', steps: ['Asuntos', 'A quién apuntan las críticas'], render: (s, step) => (step === 1 ? <CiudadCriticas s={s} /> : <CiudadTemas s={s} />) },
-  {
-    id: 'voces',
-    label: 'Voces ciudadanas y conclusiones',
-    steps: ['Tono', 'Voces', 'Conclusiones'],
-    render: (s, step) => (step === 2 ? <VocesConclusiones s={s} /> : step === 1 ? <VocesEvidencias s={s} /> : <VocesTono s={s} />),
-  },
+  { id: 'pereira', label: '¿Qué está pasando?', steps: [''], render: (s) => <Pereira s={s} /> },
+  { id: 'steven', label: 'Steven Cárdenas', steps: [''], render: (s) => <Steven s={s} /> },
+  { id: 'figuras', label: 'Las otras figuras', steps: [''], render: (s) => <Figuras s={s} /> },
+  { id: 'temas', label: 'Los temas', steps: [''], render: (s) => <Temas s={s} /> },
+  { id: 'voces', label: 'Voces y hallazgos', steps: ['Voces', 'Hallazgos'], render: (s, step) => (step === 1 ? <VocesHallazgos s={s} /> : <VocesCitas s={s} />) },
 ];
 
 /** '#/steven' o '#/voces/2' (pantalla dentro del capítulo). */
@@ -161,12 +156,7 @@ export default function Report() {
               );
             })}
           </nav>
-          <div className="mt-auto space-y-3 text-[12px] leading-snug text-ink-faint">
-            <p>Conversación pública digital en redes y medios. No mide audiencias, intención de voto ni representa a la población.</p>
-            <a href={AUDIT_URL} download className="inline-flex items-center gap-1.5 font-medium text-ink-muted hover:text-navy-900">
-              <Download size={14} aria-hidden /> Auditoría de depuración
-            </a>
-          </div>
+          <p className="mt-auto text-[12px] leading-snug text-ink-faint">Muestra de publicaciones digitales. No es una encuesta ni mide intención de voto.</p>
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
@@ -206,9 +196,6 @@ export default function Report() {
             <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-navy-100" aria-hidden>
               <motion.div className="h-full rounded-full bg-navy-900" animate={{ width: `${(screen / totalScreens) * 100}%` }} transition={{ duration: 0.5, ease: EASE }} />
             </div>
-            <a href={AUDIT_URL} download className="text-ink-faint hover:text-navy-900 xl:hidden" aria-label="Descargar la auditoría de depuración">
-              <Download size={18} />
-            </a>
             <div className="flex gap-2">
               <button type="button" onClick={prev} disabled={isFirst} aria-label="Anterior" className="grid h-10 w-10 place-items-center rounded-full border border-line text-navy-900 transition-colors hover:border-navy-900 disabled:opacity-30">
                 <ArrowLeft size={18} />
